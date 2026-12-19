@@ -262,26 +262,26 @@ export function HeaderHero() {
                     </figcaption>
                   </figure>
 
-                  {/* Terapis Wanita */}
+                  {/* Terapis Wanita: Yuni */}
                   <figure className="rounded-2xl overflow-hidden bg-[#f5f1fc] border border-white/25 flex flex-col">
                     <div className="aspect-[4/3] w-full overflow-hidden bg-[#ede7f6]">
                       {!femaleFailed ? (
                         <img
                           src={IMAGES.therapistFemale}
-                          alt="Terapis Wanita Rumah Terapi Kretek Mahkota Bekasi"
+                          alt="Yuni — Terapis Wanita Rumah Terapi Kretek Mahkota Bekasi"
                           referrerPolicy="no-referrer"
                           onError={() => setFemaleFailed(true)}
                           className="w-full h-full object-cover object-[50%_28%] scale-[1.24]"
                         />
                       ) : (
                         <div className="w-full h-full flex items-center justify-center text-[#3b1a6e] font-display font-semibold text-sm">
-                          Terapis Wanita
+                          Yuni
                         </div>
                       )}
                     </div>
                     <figcaption className="px-3 py-2.5 bg-white text-[#1c0d36]">
                       <div className="font-semibold text-xs md:text-sm leading-tight">
-                        Terapis Wanita
+                        Yuni
                       </div>
                       <div className="text-[11px] text-[#5a4678] mt-0.5">
                         Khusus Wanita

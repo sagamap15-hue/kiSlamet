@@ -71,7 +71,7 @@ export const BUSINESS_INFO = {
     },
     {
       id: "wa-wanita",
-      label: "Wanita",
+      label: "Wanita (Yuni)",
       display: "0821-2856-6897",
       wa: "6282128566897",
       note: "Reservasi khusus wanita",
@@ -184,7 +184,7 @@ export const SERVICES: ServiceItem[] = [
     id: "wanita-pijat-tradisional",
     name: "Pijat Tradisional",
     category: "Wanita",
-    description: "Pijat hangat dan nyaman oleh terapis wanita untuk melepas lelah.",
+    description: "Pijat hangat dan nyaman oleh Yuni untuk melepas lelah.",
     visualKind: "tradisional",
     variants: [
       { id: "60", label: "60 menit", price: 100000 },
@@ -219,7 +219,7 @@ export const SERVICES: ServiceItem[] = [
     id: "wanita-pijat-bekam",
     name: "Pijat Bekam",
     category: "Wanita",
-    description: "Kombinasi pijat nyaman dan bekam oleh terapis wanita.",
+    description: "Kombinasi pijat nyaman dan bekam oleh Yuni.",
     visualKind: "bekam",
     variants: [
       { id: "60", label: "60 menit", price: 150000 },
@@ -266,7 +266,7 @@ export const SERVICES: ServiceItem[] = [
     id: "wanita-terapi-listrik",
     name: "Terapi Listrik",
     category: "Wanita",
-    description: "Sesi terapi dengan aliran lembut ditangani terapis wanita.",
+    description: "Sesi terapi dengan aliran lembut ditangani Yuni.",
     visualKind: "listrik",
     variants: [{ id: "standar", label: "1 sesi terapi", price: 100000 }],
   },
@@ -316,7 +316,7 @@ export const WHY_US_ITEMS = [
   {
     number: "01",
     title: "Terapis pria & wanita terpisah",
-    text: "Pelanggan pria dilayani Ki Slamet, pelanggan wanita dilayani terapis wanita. Lebih nyaman dan tenang.",
+    text: "Pelanggan pria dilayani Ki Slamet, pelanggan wanita dilayani Yuni. Lebih nyaman dan tenang.",
   },
   {
     number: "02",
@@ -359,7 +359,7 @@ export function buildQuickReservationUrl(
 ): string {
   const msg =
     audience === "Wanita"
-      ? "Halo Admin Wanita, saya mau tanya jadwal dan reservasi layanan wanita di Rumah Terapi Kretek Mahkota Bekasi."
+      ? "Halo Mbak Yuni, saya mau tanya jadwal dan reservasi layanan wanita di Rumah Terapi Kretek Mahkota Bekasi."
       : "Halo Ki Slamet, saya mau tanya jadwal dan reservasi layanan pria di Rumah Terapi Kretek Mahkota Bekasi.";
   return `https://wa.me/${waNumber}?text=${encodeURIComponent(msg)}`;
 }
@@ -387,7 +387,7 @@ export function buildWhatsAppOrderMessage(
 
   const lines: string[] = [
     isWanitaTarget
-      ? "Halo Admin Wanita Mahkota Bekasi, saya mau pesan:"
+      ? "Halo Mbak Yuni, saya mau pesan:"
       : "Halo Ki Slamet, saya mau pesan:",
   ];
 
