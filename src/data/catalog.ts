@@ -24,19 +24,19 @@ export const IMAGES = {
   // Foto tiap layanan pijat & produk minyak racikan (ganti di sini jika mau update foto)
   services: {
     "pria-pijat-tradisional": "/src/assets/images/real_tradisional_1797688726256.jpg",
-    "pria-pijat-bekam": "/src/assets/images/real_bekam_1797688726489.jpg",
-    "pria-bekam": "/src/assets/images/real_bekam_1797688726489.jpg",
-    "pria-pijat-kretek": "/src/assets/images/real_kretek_1797688726357.jpg",
-    "pria-terapi-listrik": "/src/assets/images/real_kretek_1797688726357.jpg",
+    "pria-pijat-bekam": "/assets/aistudio/fb1535ea-6c4c-451d-8624-a9bdbabbb4b9_035785b0.jpeg",
+    "pria-bekam": "/assets/aistudio/3a5609e4-a219-4d0d-94df-159db295376b_6f86d450.jpeg",
+    "pria-pijat-kretek": "/assets/aistudio/a072cbcc-2806-4bc1-b531-8ffc299fb677_fd3c5690.jpeg",
+    "pria-terapi-listrik": "/assets/aistudio/38684e85-ae95-4d39-96e0-3f0b30da8c0a_a10af83d.jpeg",
 
     "wanita-pijat-tradisional": "/src/assets/images/real_tradisional_1797688726256.jpg",
     "wanita-pijat-lulur": "/src/assets/images/real_lulur_1797688729608.jpg",
     "wanita-pijat-bayi": "/src/assets/images/real_bayi_1797688730033.jpg",
-    "wanita-pijat-bekam": "/src/assets/images/real_bekam_1797688726489.jpg",
-    "wanita-bekam": "/src/assets/images/real_bekam_1797688726489.jpg",
+    "wanita-pijat-bekam": "/assets/aistudio/fb1535ea-6c4c-451d-8624-a9bdbabbb4b9_035785b0.jpeg",
+    "wanita-bekam": "/assets/aistudio/3a5609e4-a219-4d0d-94df-159db295376b_6f86d450.jpeg",
     "wanita-pijat-hot-stone": "/src/assets/images/real_hotstone_1797688727758.jpg",
-    "wanita-pijat-keluhan": "/src/assets/images/real_tradisional_1797688726256.jpg",
-    "wanita-terapi-listrik": "/src/assets/images/real_kretek_1797688726357.jpg",
+    "wanita-pijat-keluhan": "/assets/aistudio/bb0f051d-4180-41a5-b491-d438d6aa8743_307f51b1.jpeg",
+    "wanita-terapi-listrik": "/assets/aistudio/38684e85-ae95-4d39-96e0-3f0b30da8c0a_a10af83d.jpeg",
 
     "minyak-relaksasi": "/assets/aistudio/b958c8dd-61b6-4192-b135-5cfb37e9ea05_1265473a.jpeg",
     "minyak-super-hangat": "/assets/aistudio/291ae38c-e8dc-4d77-b9d3-209fde720d7c_5e3f3ac4.jpeg",
