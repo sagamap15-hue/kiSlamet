@@ -1,0 +1,330 @@
+import { useState } from "react";
+import { Home, MapPin, MessageCircle, Phone } from "lucide-react";
+import {
+  BUSINESS_INFO,
+  IMAGES,
+  OIL_DISCLAIMER,
+  OIL_HIGHLIGHTS,
+  OIL_PRODUCTS,
+  WHY_US_ITEMS,
+  buildQuickReservationUrl,
+  type ServiceItem,
+  type ServiceVariant,
+} from "../data/catalog";
+import { LogoEmblem } from "./MediaVisual";
+import { ServiceCard } from "./ServiceCard";
+
+interface OilProductsSectionProps {
+  qtyInCartForVariant: (serviceId: string, variantId: string) => number;
+  onAdd: (service: ServiceItem, variant: ServiceVariant) => void;
+}
+
+export function OilProductsSection({
+  qtyInCartForVariant,
+  onAdd,
+}: OilProductsSectionProps) {
+  const [duoFailed, setDuoFailed] = useState(false);
+
+  return (
+    <section
+      id="minyak"
+      className="border-t border-[#e4daf5] bg-[#f5f1fc] py-12 md:py-16"
+    >
+      <div className="max-w-6xl mx-auto px-4 md:px-6 space-y-8">
+        {/* Judul terpisah khusus Minyak Racikan */}
+        <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-3">
+          <div>
+            <p className="text-xs font-medium text-[#4c1d95] tracking-wide">
+              Produk Terpisah · Kemasan 100 ml
+            </p>
+            <h2
+              className="mt-1 font-display font-semibold text-2xl md:text-3xl text-[#1c0d36] leading-tight"
+              style={{ textWrap: "balance" }}
+            >
+              Minyak Racikan
+            </h2>
+          </div>
+          <p className="text-xs md:text-sm text-[#5a4678] max-w-md">
+            Dipisah dari menu pijat supaya mudah dipesan satuan atau bareng
+            sesi terapi. Harga belum termasuk ongkir.
+          </p>
+        </div>
+
+        {/* Grid 2 kartu produk minyak + kartu info & foto duo */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+          <div className="lg:col-span-7 grid grid-cols-2 gap-3 sm:gap-5">
+            {OIL_PRODUCTS.map((oil, idx) => (
+              <ServiceCard
+                key={oil.id}
+                service={oil}
+                qtyInCartForVariant={qtyInCartForVariant}
+                onAdd={onAdd}
+                visible={true}
+                delayMs={idx * 60}
+              />
+            ))}
+          </div>
+
+          <div className="lg:col-span-5 rounded-3xl bg-white border border-[#d9cceb] p-5 md:p-6 flex flex-col justify-between gap-5">
+            {IMAGES.oilDuo && !duoFailed && (
+              <div className="rounded-2xl bg-[#fbf9ff] border border-[#ede7f6] p-3 h-48 sm:h-52 flex items-center justify-center overflow-hidden">
+                <img
+                  src={IMAGES.oilDuo}
+                  alt="Minyak Terapi Relaksasi dan Minyak Terapi Super Hangat 100 ml"
+                  loading="lazy"
+                  referrerPolicy="no-referrer"
+                  onError={() => setDuoFailed(true)}
+                  className="w-full h-full object-contain object-center"
+                />
+              </div>
+            )}
+
+            <div>
+              <h3 className="font-display font-semibold text-xl text-[#1c0d36]">
+                Kenapa pilih minyak racikan
+              </h3>
+              <ul className="mt-3 space-y-2.5">
+                {OIL_HIGHLIGHTS.map((point, idx) => (
+                  <li
+                    key={point}
+                    className="flex items-start gap-2.5 pb-2 border-b border-[#ede7f6] last:border-b-0 last:pb-0"
+                  >
+                    <span className="font-display font-semibold text-xs text-[#4c1d95] tabular-nums pt-0.5 shrink-0">
+                      0{idx + 1}.
+                    </span>
+                    <span className="text-sm text-[#1c0d36] leading-snug">
+                      {point}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <p className="pt-3 border-t border-[#e4daf5] text-[11px] sm:text-xs text-[#5a4678] leading-relaxed">
+              {OIL_DISCLAIMER}
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export function WhyUsSection() {
+  return (
+    <section
+      id="keunggulan"
+      className="border-t border-[#e4daf5] bg-white py-12 md:py-16"
+    >
+      <div className="max-w-6xl mx-auto px-4 md:px-6">
+        <div className="max-w-2xl mb-8 md:mb-10">
+          <p className="text-xs font-medium text-[#4c1d95] tracking-wide">
+            Singkat tentang kami
+          </p>
+          <h2 className="mt-1.5 font-display font-semibold text-2xl md:text-3xl text-[#1c0d36] leading-tight">
+            Kenapa pilih kami
+          </h2>
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 md:gap-8">
+          {WHY_US_ITEMS.map((item) => (
+            <div
+              key={item.number}
+              className="pt-4 border-t border-[#d9cceb] flex flex-col gap-2"
+            >
+              <span className="font-display font-semibold text-base text-[#4c1d95] tabular-nums">
+                {item.number}.
+              </span>
+              <h3 className="font-display font-semibold text-lg text-[#1c0d36] leading-snug">
+                {item.title}
+              </h3>
+              <p className="text-sm text-[#5a4678] leading-relaxed">
+                {item.text}
+              </p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export function ContactAndFooter() {
+  const [posterFailed, setPosterFailed] = useState(false);
+
+  return (
+    <>
+      <section
+        id="kontak"
+        className="max-w-6xl mx-auto px-4 md:px-6 py-12 md:py-16"
+      >
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch">
+          {/* Poster resmi dengan logo & alamat */}
+          <div className="lg:col-span-5 flex flex-col">
+            <div className="flex-1 rounded-3xl overflow-hidden bg-[#2b1f75] border border-[#d9cceb] shadow-sm flex items-center justify-center">
+              {!posterFailed ? (
+                <img
+                  src={IMAGES.logoPoster}
+                  alt="Poster resmi Rumah Terapi Kretek Mahkota Bekasi dengan logo dan alamat lengkap"
+                  loading="lazy"
+                  referrerPolicy="no-referrer"
+                  onError={() => setPosterFailed(true)}
+                  className="w-full h-full object-contain max-h-[460px]"
+                />
+              ) : (
+                <div className="p-8 text-center text-white">
+                  <LogoEmblem sizeClass="w-20 h-20 mx-auto mb-4" />
+                  <p className="font-display font-semibold text-xl">
+                    {BUSINESS_INFO.name}
+                  </p>
+                  <p className="text-sm text-[#ede7f6] mt-2">
+                    {BUSINESS_INFO.address}
+                  </p>
+                </div>
+              )}
+            </div>
+          </div>
+
+          {/* Info lokasi, home service, & 2 nomor WhatsApp (Pria / Wanita) */}
+          <div className="lg:col-span-7 flex flex-col justify-center">
+            <p className="text-xs font-medium text-[#4c1d95] tracking-wide">
+              Kontak & Lokasi
+            </p>
+            <h2
+              className="mt-1.5 font-display font-semibold text-2xl md:text-4xl text-[#1c0d36] leading-tight"
+              style={{ textWrap: "balance" }}
+            >
+              Mampir langsung atau pesan home service
+            </h2>
+            <p className="mt-3 text-sm md:text-base text-[#5a4678] leading-relaxed max-w-xl">
+              {BUSINESS_INFO.areaNote} Hubungi nomor sesuai layanan pria atau
+              wanita di bawah ini.
+            </p>
+
+            <div className="mt-6 space-y-4 border-t border-[#d9cceb] pt-6">
+              <div className="flex items-start gap-3">
+                <MapPin
+                  className="w-5 h-5 text-[#4c1d95] shrink-0 mt-0.5"
+                  aria-hidden="true"
+                />
+                <div>
+                  <p className="text-xs font-semibold text-[#5a4678]">Alamat</p>
+                  <p className="text-sm md:text-[15px] text-[#1c0d36] leading-relaxed mt-0.5">
+                    {BUSINESS_INFO.address}
+                  </p>
+                </div>
+              </div>
+
+              <div className="flex items-start gap-3">
+                <Home
+                  className="w-5 h-5 text-[#4c1d95] shrink-0 mt-0.5"
+                  aria-hidden="true"
+                />
+                <div>
+                  <p className="text-xs font-semibold text-[#5a4678]">
+                    Pilihan Layanan
+                  </p>
+                  <p className="text-sm md:text-[15px] text-[#1c0d36] leading-relaxed mt-0.5">
+                    Datang ke tempat atau Home Service (panggilan rumah).
+                    Terapis pria dan wanita terpisah.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            {/* Dua tombol WhatsApp: Pria & Wanita */}
+            <div className="mt-7 grid grid-cols-1 sm:grid-cols-2 gap-3">
+              {BUSINESS_INFO.whatsappNumbers.map((wa, idx) => (
+                <a
+                  key={wa.id}
+                  href={buildQuickReservationUrl(
+                    wa.wa,
+                    idx === 0 ? "Pria" : "Wanita"
+                  )}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={`btn-press rounded-2xl p-4 flex items-center justify-between gap-3 border focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3b1a6e] ${
+                    idx === 0
+                      ? "bg-[#3b1a6e] hover:bg-[#4c1d95] text-white border-[#3b1a6e]"
+                      : "bg-white hover:bg-[#f5f1fc] text-[#1c0d36] border-[#d9cceb]"
+                  }`}
+                >
+                  <div className="min-w-0">
+                    <div
+                      className={`text-[11px] font-medium ${
+                        idx === 0 ? "text-[#ede7f6]" : "text-[#5a4678]"
+                      }`}
+                    >
+                      WhatsApp {wa.label}
+                    </div>
+                    <div className="text-base font-semibold tabular-nums mt-0.5 whitespace-nowrap">
+                      {wa.display} ({idx === 0 ? "Pria" : "Wanita"})
+                    </div>
+                  </div>
+                  <div
+                    className={`w-10 h-10 rounded-full flex items-center justify-center shrink-0 ${
+                      idx === 0
+                        ? "bg-white/15 text-white"
+                        : "bg-[#ede7f6] text-[#3b1a6e]"
+                    }`}
+                  >
+                    {idx === 0 ? (
+                      <MessageCircle className="w-4 h-4" />
+                    ) : (
+                      <Phone className="w-4 h-4" />
+                    )}
+                  </div>
+                </a>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Footer tenang — beri ruang bawah agar tidak tertutup bar keranjang melayang */}
+      <footer className="bg-[#230d45] text-[#ede7f6] pt-10 pb-24 md:pb-24">
+        <div className="max-w-6xl mx-auto px-4 md:px-6 flex flex-col md:flex-row md:items-center md:justify-between gap-6">
+          <div className="flex items-center gap-3">
+            <LogoEmblem
+              src={IMAGES.logoNavbar}
+              sizeClass="w-11 h-11 border-white/30"
+            />
+            <div>
+              <p className="font-display font-semibold text-base text-white leading-tight">
+                {BUSINESS_INFO.name}
+              </p>
+              <p className="text-xs text-[#d5c6eb] mt-0.5">
+                {BUSINESS_INFO.byline} · “{BUSINESS_INFO.slogan}”
+              </p>
+            </div>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-xs text-[#d5c6eb]">
+            <a href="#layanan" className="hover:text-white transition-colors">
+              Layanan
+            </a>
+            <a href="#minyak" className="hover:text-white transition-colors">
+              Minyak Racikan
+            </a>
+            <a
+              href="#keunggulan"
+              className="hover:text-white transition-colors"
+            >
+              Keunggulan
+            </a>
+            <a href="#kontak" className="hover:text-white transition-colors">
+              Kontak
+            </a>
+          </div>
+        </div>
+
+        <div className="max-w-6xl mx-auto px-4 md:px-6 mt-6 pt-5 border-t border-white/10 text-[11px] text-[#cbbbe6] flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+          <span>
+            © {new Date().getFullYear()} {BUSINESS_INFO.name}.
+          </span>
+          <span>Mangun Jaya, Tambun, Bekasi 17510</span>
+        </div>
+      </footer>
+    </>
+  );
+}
