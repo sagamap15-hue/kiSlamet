@@ -23,20 +23,20 @@ export const IMAGES = {
 
   // Foto tiap layanan pijat & produk minyak racikan (ganti di sini jika mau update foto)
   services: {
-    "pria-pijat-tradisional": "/src/assets/images/spa_tradisional_1797676037423.jpg",
-    "pria-pijat-bekam": "/src/assets/images/massage_bekam_1797675603129.jpg",
-    "pria-bekam": "/src/assets/images/massage_bekam_1797675603129.jpg",
-    "pria-pijat-kretek": "/src/assets/images/spa_kretek_1797676037411.jpg",
-    "pria-terapi-listrik": "/src/assets/images/spa_listrik_1797676037478.jpg",
+    "pria-pijat-tradisional": "/src/assets/images/real_tradisional_1797688726256.jpg",
+    "pria-pijat-bekam": "/src/assets/images/real_bekam_1797688726489.jpg",
+    "pria-bekam": "/src/assets/images/real_bekam_1797688726489.jpg",
+    "pria-pijat-kretek": "/src/assets/images/real_kretek_1797688726357.jpg",
+    "pria-terapi-listrik": "/src/assets/images/real_kretek_1797688726357.jpg",
 
-    "wanita-pijat-tradisional": "/src/assets/images/spa_tradisional_1797676037423.jpg",
-    "wanita-pijat-lulur": "/src/assets/images/massage_lulur_1797675602665.jpg",
-    "wanita-pijat-bayi": "/src/assets/images/spa_bayi_1797676036365.jpg",
-    "wanita-pijat-bekam": "/src/assets/images/massage_bekam_1797675603129.jpg",
-    "wanita-bekam": "/src/assets/images/massage_bekam_1797675603129.jpg",
-    "wanita-pijat-hot-stone": "/src/assets/images/massage_hotstone_1797675602538.jpg",
-    "wanita-pijat-keluhan": "/src/assets/images/spa_tradisional_1797676037423.jpg",
-    "wanita-terapi-listrik": "/src/assets/images/spa_listrik_1797676037478.jpg",
+    "wanita-pijat-tradisional": "/src/assets/images/real_tradisional_1797688726256.jpg",
+    "wanita-pijat-lulur": "/src/assets/images/real_lulur_1797688729608.jpg",
+    "wanita-pijat-bayi": "/src/assets/images/real_bayi_1797688730033.jpg",
+    "wanita-pijat-bekam": "/src/assets/images/real_bekam_1797688726489.jpg",
+    "wanita-bekam": "/src/assets/images/real_bekam_1797688726489.jpg",
+    "wanita-pijat-hot-stone": "/src/assets/images/real_hotstone_1797688727758.jpg",
+    "wanita-pijat-keluhan": "/src/assets/images/real_tradisional_1797688726256.jpg",
+    "wanita-terapi-listrik": "/src/assets/images/real_kretek_1797688726357.jpg",
 
     "minyak-relaksasi": "/assets/aistudio/b958c8dd-61b6-4192-b135-5cfb37e9ea05_1265473a.jpeg",
     "minyak-super-hangat": "/assets/aistudio/291ae38c-e8dc-4d77-b9d3-209fde720d7c_5e3f3ac4.jpeg",
@@ -52,11 +52,11 @@ export interface WhatsAppNumber {
 }
 
 export const BUSINESS_INFO = {
-  brandShort: "Mahkota Bekasi",
+  brandShort: "Kretek Mahkota Bekasi",
   name: "Rumah Terapi Kretek Mahkota Bekasi",
   byline: "by Ki Slamet",
   slogan: "Anda puas, kami pun senang",
-  introLine: "Badan pegal? Mampir dulu, atau kami yang datang ke rumah.",
+  introLine: "Capek atau badan pegal-pegal? Mampir aja ke tempat kami, atau bisa juga dipanggil ke rumah.",
   homeServiceLabel: "Home Service Tersedia",
   address:
     "Perum Mahkota Indah, Jl. Wahana Bakti Blok GA.1 No.16, RT. 10 / RW.09, Mangun Jaya, Tambun, Bekasi 17510",
@@ -71,7 +71,7 @@ export const BUSINESS_INFO = {
     },
     {
       id: "wa-wanita",
-      label: "Wanita (Yuni)",
+      label: "Wanita (Ibu Yuni)",
       display: "0821-2856-6897",
       wa: "6282128566897",
       note: "Reservasi khusus wanita",
@@ -184,7 +184,7 @@ export const SERVICES: ServiceItem[] = [
     id: "wanita-pijat-tradisional",
     name: "Pijat Tradisional",
     category: "Wanita",
-    description: "Pijat hangat dan nyaman oleh Yuni untuk melepas lelah.",
+    description: "Pijat hangat dan nyaman oleh Ibu Yuni untuk melepas lelah.",
     visualKind: "tradisional",
     variants: [
       { id: "60", label: "60 menit", price: 100000 },
@@ -219,7 +219,7 @@ export const SERVICES: ServiceItem[] = [
     id: "wanita-pijat-bekam",
     name: "Pijat Bekam",
     category: "Wanita",
-    description: "Kombinasi pijat nyaman dan bekam oleh Yuni.",
+    description: "Kombinasi pijat nyaman dan bekam oleh Ibu Yuni.",
     visualKind: "bekam",
     variants: [
       { id: "60", label: "60 menit", price: 150000 },
@@ -266,7 +266,7 @@ export const SERVICES: ServiceItem[] = [
     id: "wanita-terapi-listrik",
     name: "Terapi Listrik",
     category: "Wanita",
-    description: "Sesi terapi dengan aliran lembut ditangani Yuni.",
+    description: "Sesi terapi dengan aliran lembut ditangani Ibu Yuni.",
     visualKind: "listrik",
     variants: [{ id: "standar", label: "1 sesi terapi", price: 100000 }],
   },
@@ -316,7 +316,7 @@ export const WHY_US_ITEMS = [
   {
     number: "01",
     title: "Terapis pria & wanita terpisah",
-    text: "Pelanggan pria dilayani Ki Slamet, pelanggan wanita dilayani Yuni. Lebih nyaman dan tenang.",
+    text: "Pelanggan pria dilayani Ki Slamet, pelanggan wanita dilayani Ibu Yuni. Lebih nyaman dan tenang.",
   },
   {
     number: "02",
@@ -359,7 +359,7 @@ export function buildQuickReservationUrl(
 ): string {
   const msg =
     audience === "Wanita"
-      ? "Halo Mbak Yuni, saya mau tanya jadwal dan reservasi layanan wanita di Rumah Terapi Kretek Mahkota Bekasi."
+      ? "Halo Ibu Yuni, saya mau tanya jadwal dan reservasi layanan wanita di Rumah Terapi Kretek Mahkota Bekasi."
       : "Halo Ki Slamet, saya mau tanya jadwal dan reservasi layanan pria di Rumah Terapi Kretek Mahkota Bekasi.";
   return `https://wa.me/${waNumber}?text=${encodeURIComponent(msg)}`;
 }
@@ -387,7 +387,7 @@ export function buildWhatsAppOrderMessage(
 
   const lines: string[] = [
     isWanitaTarget
-      ? "Halo Mbak Yuni, saya mau pesan:"
+      ? "Halo Ibu Yuni, saya mau pesan:"
       : "Halo Ki Slamet, saya mau pesan:",
   ];
 

@@ -159,14 +159,14 @@ export function CartDrawer({
       {/* BAR KERANJANG MELAYANG DI BAWAH (tinggi ringkas) */}
       <div className="fixed bottom-3 inset-x-3 md:bottom-5 z-40 pointer-events-none">
         <div className="max-w-xl mx-auto pointer-events-auto">
-          <div className="h-[54px] rounded-2xl bg-[#2c1256] text-white border border-white/15 shadow-[0_12px_32px_-8px_rgba(28,13,54,0.55)] px-3.5 sm:px-4 flex items-center justify-between gap-3">
+          <div className="h-[54px] rounded-2xl bg-[#2c2378] text-white border border-white/25 shadow-[0_14px_34px_-8px_rgba(7,5,24,0.75)] px-3.5 sm:px-4 flex items-center justify-between gap-3">
             <button
               type="button"
               onClick={onOpen}
               className="flex items-center gap-2.5 min-w-0 text-left cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white rounded-lg"
             >
               <ShoppingBag
-                className="w-4 h-4 shrink-0 text-[#ede7f6]"
+                className="w-4 h-4 shrink-0 text-[#dedaf7]"
                 aria-hidden="true"
               />
               <span className="text-xs sm:text-sm font-medium truncate tabular-nums">
@@ -177,7 +177,7 @@ export function CartDrawer({
             <button
               type="button"
               onClick={onOpen}
-              className="btn-press h-9 px-4 rounded-xl bg-white text-[#2c1256] hover:bg-[#ede7f6] text-xs sm:text-sm font-semibold whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+              className="btn-press h-9 px-4 rounded-xl bg-[#f5f3ff] text-[#1c164a] hover:bg-white text-xs sm:text-sm font-semibold whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
             >
               Buka
             </button>
@@ -195,20 +195,20 @@ export function CartDrawer({
         >
           {/* Backdrop */}
           <div
-            className="animate-overlay absolute inset-0 bg-[#1c0d36]/55 backdrop-blur-[2px]"
+            className="animate-overlay absolute inset-0 bg-[#09071c]/70 backdrop-blur-[2px]"
             onClick={onClose}
             aria-hidden="true"
           />
 
           {/* Panel */}
-          <div className="animate-sheet-mobile relative z-10 w-full md:max-w-md max-h-[90dvh] md:max-h-full bg-[#fbf9ff] text-[#1c0d36] rounded-t-3xl md:rounded-none md:rounded-l-3xl border-t md:border-t-0 md:border-l border-[#d9cceb] shadow-2xl flex flex-col overflow-hidden">
+          <div className="animate-sheet-mobile relative z-10 w-full md:max-w-md max-h-[90dvh] md:max-h-full bg-[#1a1642] text-[#f8f7ff] rounded-t-3xl md:rounded-none md:rounded-l-3xl border-t md:border-t-0 md:border-l border-[#3c3585] shadow-2xl flex flex-col overflow-hidden">
             {/* Header drawer */}
-            <div className="px-5 py-4 bg-white border-b border-[#d9cceb] flex items-center justify-between gap-4 shrink-0">
+            <div className="px-5 py-4 bg-[#141133] border-b border-[#342e74] flex items-center justify-between gap-4 shrink-0">
               <div>
-                <h2 className="font-display font-semibold text-xl text-[#1c0d36] leading-tight">
+                <h2 className="font-display font-semibold text-xl text-white leading-tight">
                   Keranjang Pesanan
                 </h2>
-                <p className="text-xs text-[#5a4678] mt-0.5 tabular-nums">
+                <p className="text-xs text-[#c4bfe8] mt-0.5 tabular-nums">
                   {totalItems} item dipilih
                   {hasOil ? " · Ongkir minyak terpisah" : ""}
                 </p>
@@ -217,7 +217,7 @@ export function CartDrawer({
                 type="button"
                 onClick={onClose}
                 aria-label="Tutup keranjang"
-                className="btn-press w-10 h-10 rounded-full bg-[#ede7f6] hover:bg-[#dfd4f2] text-[#3b1a6e] flex items-center justify-center cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3b1a6e]"
+                className="btn-press w-10 h-10 rounded-full bg-[#2a2468] hover:bg-[#373085] text-white flex items-center justify-center cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -227,20 +227,20 @@ export function CartDrawer({
             <div className="flex-1 overflow-y-auto px-5 py-4 space-y-5">
               {items.length === 0 ? (
                 <div className="py-10 text-center">
-                  <div className="w-12 h-12 rounded-2xl bg-[#ede7f6] text-[#3b1a6e] flex items-center justify-center mx-auto mb-3">
+                  <div className="w-12 h-12 rounded-2xl bg-[#272160] text-[#e0dcfa] flex items-center justify-center mx-auto mb-3 border border-[#3e3788]">
                     <ShoppingBag className="w-6 h-6" strokeWidth={1.6} />
                   </div>
-                  <p className="font-display font-semibold text-lg text-[#1c0d36]">
+                  <p className="font-display font-semibold text-lg text-white">
                     Keranjang masih kosong
                   </p>
-                  <p className="text-sm text-[#5a4678] mt-1 max-w-xs mx-auto">
+                  <p className="text-sm text-[#c8c3eb] mt-1 max-w-xs mx-auto">
                     Pilih layanan pijat atau minyak racikan dari katalog, lalu
                     lanjut pesan lewat WhatsApp.
                   </p>
                   <button
                     type="button"
                     onClick={onClose}
-                    className="btn-press mt-5 h-10 px-5 rounded-full bg-[#3b1a6e] text-white text-sm font-medium cursor-pointer"
+                    className="btn-press mt-5 h-10 px-5 rounded-full bg-[#f5f3ff] text-[#1c164a] text-sm font-semibold cursor-pointer"
                   >
                     Lihat Layanan
                   </button>
@@ -250,34 +250,34 @@ export function CartDrawer({
                   {/* Daftar item */}
                   <div className="space-y-2.5">
                     <div className="flex items-center justify-between">
-                      <span className="text-xs font-semibold text-[#5a4678]">
+                      <span className="text-xs font-semibold text-[#c4bfe8]">
                         Daftar Pilihan
                       </span>
                       <button
                         type="button"
                         onClick={onClear}
-                        className="text-xs font-medium text-[#4c1d95] hover:underline cursor-pointer"
+                        className="text-xs font-medium text-[#e0dcfa] hover:text-white hover:underline cursor-pointer"
                       >
                         Kosongkan
                       </button>
                     </div>
 
-                    <ul className="divide-y divide-[#e4daf5] rounded-2xl bg-white border border-[#d9cceb]">
+                    <ul className="divide-y divide-[#342e74] rounded-2xl bg-[#221d54] border border-[#3c3585]">
                       {items.map((item) => (
                         <li
                           key={item.key}
                           className="p-3.5 flex items-start justify-between gap-3"
                         >
                           <div className="min-w-0">
-                            <p className="font-semibold text-sm text-[#1c0d36] leading-snug">
+                            <p className="font-semibold text-sm text-white leading-snug">
                               {item.name}
                             </p>
-                            <p className="text-xs text-[#5a4678] mt-0.5">
+                            <p className="text-xs text-[#c4bfe8] mt-0.5">
                               {item.category === "Minyak"
                                 ? item.variantLabel
                                 : `${item.category} · ${item.variantLabel}`}
                             </p>
-                            <p className="text-xs font-semibold text-[#3b1a6e] mt-1.5 tabular-nums">
+                            <p className="text-xs font-semibold text-[#f5f3ff] mt-1.5 tabular-nums">
                               {formatRupiah(item.price * item.qty)}
                             </p>
                           </div>
@@ -287,18 +287,18 @@ export function CartDrawer({
                               type="button"
                               onClick={() => onUpdateQty(item.key, -1)}
                               aria-label={`Kurangi jumlah ${item.name}`}
-                              className="btn-press w-8 h-8 rounded-lg bg-[#ede7f6] hover:bg-[#dfd4f2] text-[#3b1a6e] flex items-center justify-center cursor-pointer"
+                              className="btn-press w-8 h-8 rounded-lg bg-[#2e2870] hover:bg-[#3c348c] text-white flex items-center justify-center cursor-pointer"
                             >
                               <Minus className="w-3.5 h-3.5" />
                             </button>
-                            <span className="w-6 text-center text-sm font-semibold tabular-nums">
+                            <span className="w-6 text-center text-sm font-semibold tabular-nums text-white">
                               {item.qty}
                             </span>
                             <button
                               type="button"
                               onClick={() => onUpdateQty(item.key, 1)}
                               aria-label={`Tambah jumlah ${item.name}`}
-                              className="btn-press w-8 h-8 rounded-lg bg-[#ede7f6] hover:bg-[#dfd4f2] text-[#3b1a6e] flex items-center justify-center cursor-pointer"
+                              className="btn-press w-8 h-8 rounded-lg bg-[#2e2870] hover:bg-[#3c348c] text-white flex items-center justify-center cursor-pointer"
                             >
                               <Plus className="w-3.5 h-3.5" />
                             </button>
@@ -306,7 +306,7 @@ export function CartDrawer({
                               type="button"
                               onClick={() => onRemove(item.key)}
                               aria-label={`Hapus ${item.name}`}
-                              className="btn-press ml-1 w-8 h-8 rounded-lg text-[#5a4678] hover:text-[#1c0d36] hover:bg-[#ede7f6] flex items-center justify-center cursor-pointer"
+                              className="btn-press ml-1 w-8 h-8 rounded-lg text-[#c4bfe8] hover:text-white hover:bg-[#2e2870] flex items-center justify-center cursor-pointer"
                             >
                               <Trash2 className="w-4 h-4" />
                             </button>
@@ -318,7 +318,7 @@ export function CartDrawer({
 
                   {/* Pilih nomor WA tujuan */}
                   <div className="space-y-2">
-                    <p className="text-xs font-semibold text-[#5a4678]">
+                    <p className="text-xs font-semibold text-[#c4bfe8]">
                       Kirim ke Nomor WhatsApp
                     </p>
                     <div className="grid grid-cols-2 gap-2">
@@ -334,8 +334,8 @@ export function CartDrawer({
                             }}
                             className={`btn-press p-2.5 rounded-xl border text-left transition-colors cursor-pointer ${
                               active
-                                ? "bg-[#3b1a6e] text-white border-[#3b1a6e]"
-                                : "bg-white text-[#1c0d36] border-[#d9cceb] hover:bg-[#f5f1fc]"
+                                ? "bg-[#f5f3ff] text-[#1c164a] border-[#f5f3ff]"
+                                : "bg-[#221d54] text-white border-[#3c3585] hover:bg-[#2a2468]"
                             }`}
                           >
                             <div className="text-xs font-semibold leading-tight tabular-nums">
@@ -343,7 +343,7 @@ export function CartDrawer({
                             </div>
                             <div
                               className={`text-[11px] mt-0.5 truncate ${
-                                active ? "text-[#ede7f6]" : "text-[#5a4678]"
+                                active ? "text-[#3d3478]" : "text-[#c4bfe8]"
                               }`}
                             >
                               {wa.label}
@@ -355,15 +355,15 @@ export function CartDrawer({
                   </div>
 
                   {/* Form ringkas sebelum kirim */}
-                  <div className="space-y-3 rounded-2xl bg-white border border-[#d9cceb] p-4">
-                    <p className="text-xs font-semibold text-[#5a4678]">
+                  <div className="space-y-3 rounded-2xl bg-[#221d54] border border-[#3c3585] p-4">
+                    <p className="text-xs font-semibold text-[#c4bfe8]">
                       Data Pemesan
                     </p>
 
                     <div>
                       <label
                         htmlFor="order-name"
-                        className="block text-xs font-medium text-[#1c0d36] mb-1"
+                        className="block text-xs font-medium text-[#f8f7ff] mb-1"
                       >
                         Nama lengkap *
                       </label>
@@ -376,13 +376,13 @@ export function CartDrawer({
                           setForm({ ...form, name: e.target.value });
                           if (errorMsg) setErrorMsg("");
                         }}
-                        className="w-full h-10 px-3 rounded-xl bg-[#fbf9ff] border border-[#d9cceb] text-sm text-[#1c0d36] placeholder:text-[#5a4678]/65 focus:outline-none focus-visible:border-[#4c1d95] focus-visible:ring-2 focus-visible:ring-[#4c1d95]/20"
+                        className="w-full h-10 px-3 rounded-xl bg-[#161336] border border-[#433b8f] text-sm text-white placeholder:text-[#9f99cf] focus:outline-none focus-visible:border-white focus-visible:ring-2 focus-visible:ring-white/25"
                       />
                     </div>
 
                     {hasService && (
                       <div>
-                        <span className="block text-xs font-medium text-[#1c0d36] mb-1.5">
+                        <span className="block text-xs font-medium text-[#f8f7ff] mb-1.5">
                           Pilihan layanan
                         </span>
                         <div className="grid grid-cols-2 gap-2">
@@ -399,8 +399,8 @@ export function CartDrawer({
                                   }}
                                   className={`btn-press h-10 px-3 rounded-xl border text-xs font-semibold whitespace-nowrap cursor-pointer ${
                                     active
-                                      ? "bg-[#ede7f6] text-[#3b1a6e] border-[#4c1d95]"
-                                      : "bg-[#fbf9ff] text-[#5a4678] border-[#d9cceb]"
+                                      ? "bg-[#f5f3ff] text-[#1c164a] border-[#f5f3ff]"
+                                      : "bg-[#161336] text-[#c8c3eb] border-[#433b8f]"
                                   }`}
                                 >
                                   {option}
@@ -416,7 +416,7 @@ export function CartDrawer({
                       <div>
                         <label
                           htmlFor="order-address"
-                          className="block text-xs font-medium text-[#1c0d36] mb-1"
+                          className="block text-xs font-medium text-[#f8f7ff] mb-1"
                         >
                           {hasService && form.visitType === "Home service"
                             ? "Alamat home service *"
@@ -431,7 +431,7 @@ export function CartDrawer({
                             setForm({ ...form, address: e.target.value });
                             if (errorMsg) setErrorMsg("");
                           }}
-                          className="w-full px-3 py-2 rounded-xl bg-[#fbf9ff] border border-[#d9cceb] text-sm text-[#1c0d36] placeholder:text-[#5a4678]/65 focus:outline-none focus-visible:border-[#4c1d95] focus-visible:ring-2 focus-visible:ring-[#4c1d95]/20 resize-none"
+                          className="w-full px-3 py-2 rounded-xl bg-[#161336] border border-[#433b8f] text-sm text-white placeholder:text-[#9f99cf] focus:outline-none focus-visible:border-white focus-visible:ring-2 focus-visible:ring-white/25 resize-none"
                         />
                       </div>
                     )}
@@ -440,7 +440,7 @@ export function CartDrawer({
                       <div>
                         <label
                           htmlFor="order-schedule"
-                          className="block text-xs font-medium text-[#1c0d36] mb-1"
+                          className="block text-xs font-medium text-[#f8f7ff] mb-1"
                         >
                           Tanggal & jam (opsional)
                         </label>
@@ -452,7 +452,7 @@ export function CartDrawer({
                           onChange={(e) =>
                             setForm({ ...form, schedule: e.target.value })
                           }
-                          className="w-full h-10 px-3 rounded-xl bg-[#fbf9ff] border border-[#d9cceb] text-sm text-[#1c0d36] placeholder:text-[#5a4678]/65 focus:outline-none focus-visible:border-[#4c1d95] focus-visible:ring-2 focus-visible:ring-[#4c1d95]/20"
+                          className="w-full h-10 px-3 rounded-xl bg-[#161336] border border-[#433b8f] text-sm text-white placeholder:text-[#9f99cf] focus:outline-none focus-visible:border-white focus-visible:ring-2 focus-visible:ring-white/25"
                         />
                       </div>
                     )}
@@ -461,7 +461,7 @@ export function CartDrawer({
                   {errorMsg && (
                     <p
                       role="alert"
-                      className="rounded-xl bg-[#ede7f6] border border-[#4c1d95]/40 px-3.5 py-2.5 text-xs font-medium text-[#3b1a6e]"
+                      className="rounded-xl bg-[#2d2570] border border-white/30 px-3.5 py-2.5 text-xs font-medium text-white"
                     >
                       {errorMsg}
                     </p>
@@ -472,24 +472,24 @@ export function CartDrawer({
 
             {/* Footer total & tombol kirim */}
             {items.length > 0 && (
-              <div className="px-5 py-4 bg-white border-t border-[#d9cceb] space-y-3 shrink-0">
+              <div className="px-5 py-4 bg-[#141133] border-t border-[#342e74] space-y-3 shrink-0">
                 <div className="flex items-baseline justify-between gap-2">
                   <div>
-                    <p className="text-xs text-[#5a4678]">Total sementara</p>
+                    <p className="text-xs text-[#c4bfe8]">Total sementara</p>
                     {hasOil && (
-                      <p className="text-[11px] font-medium text-[#4c1d95]">
+                      <p className="text-[11px] font-medium text-[#dedaf7]">
                         Ongkir belum termasuk
                       </p>
                     )}
                   </div>
-                  <p className="font-display font-semibold text-2xl text-[#3b1a6e] tabular-nums">
+                  <p className="font-display font-semibold text-2xl text-white tabular-nums">
                     {formatRupiah(totalPrice)}
                   </p>
                 </div>
 
                 {isMixedGender ? (
                   <div className="space-y-2">
-                    <p className="text-[11px] text-[#5a4678]">
+                    <p className="text-[11px] text-[#c4bfe8]">
                       Pesanan berisi layanan Pria & Wanita. Kirim langsung ke
                       masing-masing WhatsApp:
                     </p>
@@ -499,7 +499,7 @@ export function CartDrawer({
                         target="_blank"
                         rel="noopener noreferrer"
                         onClick={handleSendClick}
-                        className="btn-press h-12 rounded-xl bg-[#3b1a6e] hover:bg-[#4c1d95] text-white font-semibold text-xs sm:text-sm inline-flex items-center justify-center gap-1.5 whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3b1a6e]"
+                        className="btn-press h-12 rounded-xl bg-[#f5f3ff] hover:bg-white text-[#1c164a] font-semibold text-xs sm:text-sm inline-flex items-center justify-center gap-1.5 whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
                       >
                         <MessageCircle className="w-4 h-4 shrink-0" />
                         <span>Kirim WA Pria</span>
@@ -509,7 +509,7 @@ export function CartDrawer({
                         target="_blank"
                         rel="noopener noreferrer"
                         onClick={handleSendClick}
-                        className="btn-press h-12 rounded-xl bg-[#4c1d95] hover:bg-[#3b1a6e] text-white font-semibold text-xs sm:text-sm inline-flex items-center justify-center gap-1.5 whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#4c1d95]"
+                        className="btn-press h-12 rounded-xl bg-[#3a2f96] hover:bg-[#493db0] text-white border border-white/25 font-semibold text-xs sm:text-sm inline-flex items-center justify-center gap-1.5 whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
                       >
                         <MessageCircle className="w-4 h-4 shrink-0" />
                         <span>Kirim WA Wanita</span>
@@ -523,7 +523,7 @@ export function CartDrawer({
                       target="_blank"
                       rel="noopener noreferrer"
                       onClick={handleSendClick}
-                      className="btn-press flex-1 h-12 rounded-xl bg-[#3b1a6e] hover:bg-[#4c1d95] text-white font-semibold text-sm inline-flex items-center justify-center gap-2 whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3b1a6e]"
+                      className="btn-press flex-1 h-12 rounded-xl bg-[#f5f3ff] hover:bg-white text-[#1c164a] font-semibold text-sm inline-flex items-center justify-center gap-2 whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
                     >
                       <MessageCircle className="w-4 h-4 shrink-0" />
                       <span>Pesan ke {selectedLabel}</span>
@@ -534,7 +534,7 @@ export function CartDrawer({
                       onClick={handleCopyMessage}
                       title="Salin format pesan"
                       aria-label="Salin format pesan WhatsApp"
-                      className="btn-press h-12 px-3.5 rounded-xl bg-[#ede7f6] hover:bg-[#dfd4f2] text-[#3b1a6e] inline-flex items-center justify-center gap-1.5 text-xs font-semibold whitespace-nowrap cursor-pointer shrink-0"
+                      className="btn-press h-12 px-3.5 rounded-xl bg-[#2a2468] hover:bg-[#383085] text-white border border-[#453d96] inline-flex items-center justify-center gap-1.5 text-xs font-semibold whitespace-nowrap cursor-pointer shrink-0"
                     >
                       {copied ? (
                         <>

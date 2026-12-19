@@ -48,18 +48,18 @@ export function HeaderHero() {
   return (
     <>
       {/* NAVBAR: 3 zona ringkas, tinggi kecil agar ramah mobile */}
-      <header className="sticky top-0 z-40 h-14 md:h-16 bg-[#fbf9ff]/95 backdrop-blur-md border-b border-[#d9cceb]/80">
+      <header className="sticky top-0 z-40 h-14 md:h-16 bg-[#131032]/95 backdrop-blur-md border-b border-[#3a337f]/70">
         <div className="max-w-6xl mx-auto h-full px-4 md:px-6 flex items-center justify-between gap-4 md:gap-8">
           {/* Zona 1: Logo + Wordmark satu baris */}
           <a
             href="#beranda"
-            className="flex items-center gap-2.5 shrink-0 whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#4c1d95] rounded-full pr-1"
+            className="flex items-center gap-2 sm:gap-2.5 min-w-0 whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white rounded-full pr-1"
           >
             <LogoEmblem
               src={IMAGES.logoNavbar}
-              sizeClass="w-9 h-9 md:w-10 md:h-10"
+              sizeClass="w-8 h-8 sm:w-9 sm:h-9 md:w-10 md:h-10"
             />
-            <span className="font-display font-semibold text-base md:text-lg tracking-tight text-[#1c0d36] whitespace-nowrap">
+            <span className="font-display font-semibold text-sm sm:text-base md:text-lg tracking-tight text-white truncate">
               {BUSINESS_INFO.brandShort}
             </span>
           </a>
@@ -67,29 +67,29 @@ export function HeaderHero() {
           {/* Zona 2: Navigasi ringkas desktop */}
           <nav
             aria-label="Navigasi utama"
-            className="hidden md:flex items-center gap-7 text-sm font-medium text-[#5a4678]"
+            className="hidden md:flex items-center gap-7 text-sm font-medium text-[#cbc6ec]"
           >
             <a
               href="#layanan"
-              className="hover:text-[#3b1a6e] transition-colors whitespace-nowrap shrink-0"
+              className="hover:text-white transition-colors whitespace-nowrap shrink-0"
             >
               Layanan
             </a>
             <a
               href="#minyak"
-              className="hover:text-[#3b1a6e] transition-colors whitespace-nowrap shrink-0"
+              className="hover:text-white transition-colors whitespace-nowrap shrink-0"
             >
               Minyak
             </a>
             <a
               href="#keunggulan"
-              className="hover:text-[#3b1a6e] transition-colors whitespace-nowrap shrink-0"
+              className="hover:text-white transition-colors whitespace-nowrap shrink-0"
             >
               Keunggulan
             </a>
             <a
               href="#kontak"
-              className="hover:text-[#3b1a6e] transition-colors whitespace-nowrap shrink-0"
+              className="hover:text-white transition-colors whitespace-nowrap shrink-0"
             >
               Kontak
             </a>
@@ -98,7 +98,7 @@ export function HeaderHero() {
           {/* Zona 3: 1 tombol menuju pilihan WhatsApp Pria / Wanita */}
           <a
             href="#kontak"
-            className="btn-press inline-flex items-center gap-1.5 rounded-full bg-[#3b1a6e] hover:bg-[#4c1d95] text-white text-xs md:text-sm font-medium px-3.5 md:px-4 h-9 md:h-10 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3b1a6e]"
+            className="btn-press inline-flex items-center gap-1.5 rounded-full bg-[#f5f3ff] hover:bg-white text-[#1c164a] text-xs md:text-sm font-semibold px-3.5 md:px-4 h-9 md:h-10 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
           >
             <MessageCircle className="w-4 h-4 shrink-0" aria-hidden="true" />
             <span>WhatsApp</span>
@@ -106,10 +106,10 @@ export function HeaderHero() {
         </div>
       </header>
 
-      {/* HERO LANDSCAPE UNGU TUA */}
+      {/* HERO LANDSCAPE BIRU TUA / INDIGO (SERASI DENGAN LOGO) */}
       <section
         id="beranda"
-        className="relative overflow-hidden bg-gradient-to-br from-[#230d45] via-[#3b1a6e] to-[#4c1d95] text-white"
+        className="relative overflow-hidden bg-gradient-to-br from-[#16123a] via-[#261f6e] to-[#342a8e] text-white border-b border-[#3a337f]/60"
       >
         {/* Opsional foto latar hero jika diisi di IMAGES.heroBackground */}
         {IMAGES.heroBackground && !heroImgFailed && (
@@ -129,8 +129,8 @@ export function HeaderHero() {
           style={{ transform: `translate3d(0, ${scrollY * 0.12}px, 0)` }}
           aria-hidden="true"
         >
-          <div className="animate-blob-a absolute -top-24 -left-24 w-72 h-72 md:w-[440px] md:h-[440px] rounded-full bg-[#6d3bb5]/35 blur-3xl" />
-          <div className="animate-blob-b absolute -bottom-28 right-0 w-80 h-80 md:w-[480px] md:h-[480px] rounded-full bg-[#1e0a3d]/55 blur-3xl" />
+          <div className="animate-blob-a absolute -top-24 -left-24 w-72 h-72 md:w-[440px] md:h-[440px] rounded-full bg-[#4c42b3]/30 blur-3xl" />
+          <div className="animate-blob-b absolute -bottom-28 right-0 w-80 h-80 md:w-[480px] md:h-[480px] rounded-full bg-[#100d29]/60 blur-3xl" />
           <div
             className="animate-pattern-slide absolute -inset-[120px] opacity-[0.07]"
             style={{
@@ -183,8 +183,9 @@ export function HeaderHero() {
                 className="animate-hero-enter mt-3 md:mt-4 text-sm md:text-base text-[#e4dbf4] leading-relaxed max-w-xl"
                 style={{ animationDelay: "260ms" }}
               >
-                {BUSINESS_INFO.introLine} Terapis pria dan wanita terpisah,
-                harga jelas dari awal, siap dipesan langsung lewat WhatsApp.
+                {BUSINESS_INFO.introLine} Untuk pria ditangani Ki Slamet dan
+                wanita sama Ibu Yuni. Harga sudah ada di bawah semua, tinggal
+                pilih terus chat WhatsApp.
               </p>
 
               <div
@@ -252,44 +253,44 @@ export function HeaderHero() {
                         </div>
                       )}
                     </div>
-                    <figcaption className="px-3 py-2.5 bg-white text-[#1c0d36]">
+                    <figcaption className="px-3 py-2.5 bg-[#1b1644] text-white border-t border-white/15">
                       <div className="font-semibold text-xs md:text-sm leading-tight">
                         Ki Slamet
                       </div>
-                      <div className="text-[11px] text-[#5a4678] mt-0.5">
+                      <div className="text-[11px] text-[#c8c3eb] mt-0.5">
                         Khusus Pria
                       </div>
                     </figcaption>
                   </figure>
 
-                  {/* Terapis Wanita: Yuni */}
+                  {/* Terapis Wanita: Ibu Yuni */}
                   <figure className="rounded-2xl overflow-hidden bg-[#f5f1fc] border border-white/25 flex flex-col">
                     <div className="aspect-[4/3] w-full overflow-hidden bg-[#ede7f6]">
                       {!femaleFailed ? (
                         <img
                           src={IMAGES.therapistFemale}
-                          alt="Yuni — Terapis Wanita Rumah Terapi Kretek Mahkota Bekasi"
+                          alt="Ibu Yuni — Terapis Wanita Rumah Terapi Kretek Mahkota Bekasi"
                           referrerPolicy="no-referrer"
                           onError={() => setFemaleFailed(true)}
                           className="w-full h-full object-cover object-[50%_28%] scale-[1.24]"
                         />
                       ) : (
-                        <div className="w-full h-full flex items-center justify-center text-[#3b1a6e] font-display font-semibold text-sm">
-                          Yuni
+                        <div className="w-full h-full flex items-center justify-center text-[#1c164a] font-display font-semibold text-sm">
+                          Ibu Yuni
                         </div>
                       )}
                     </div>
-                    <figcaption className="px-3 py-2.5 bg-white text-[#1c0d36]">
+                    <figcaption className="px-3 py-2.5 bg-[#1b1644] text-white border-t border-white/15">
                       <div className="font-semibold text-xs md:text-sm leading-tight">
-                        Yuni
+                        Ibu Yuni
                       </div>
-                      <div className="text-[11px] text-[#5a4678] mt-0.5">
+                      <div className="text-[11px] text-[#c8c3eb] mt-0.5">
                         Khusus Wanita
                       </div>
                     </figcaption>
                   </figure>
                 </div>
-                <p className="mt-2.5 px-1 text-[11px] md:text-xs text-[#e8dff7] text-center">
+                <p className="mt-2.5 px-1 text-[11px] md:text-xs text-[#e0dcfa] text-center">
                   Mangun Jaya, Tambun, Bekasi · Datang ke tempat & panggilan
                   rumah
                 </p>
@@ -300,7 +301,7 @@ export function HeaderHero() {
 
         {/* MARQUEE HALUS */}
         <div
-          className="relative z-10 border-t border-white/15 bg-[#1e0a3d]/45 overflow-hidden py-3"
+          className="relative z-10 border-t border-white/15 bg-[#110e2d]/55 overflow-hidden py-3"
           aria-label="Layanan utama"
         >
           <div className="animate-marquee flex items-center gap-8 text-xs md:text-sm font-medium text-[#ede7f6] tracking-wide">

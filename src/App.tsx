@@ -141,7 +141,7 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-[#fbf9ff] text-[#1c0d36] flex flex-col">
+    <div className="min-h-screen bg-[#17143b] text-[#f8f7ff] flex flex-col">
       <HeaderHero />
 
       <main className="flex-1">
@@ -153,10 +153,10 @@ export default function App() {
           {/* Judul seksi + kolom cari berdampingan di desktop */}
           <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-4 mb-6">
             <div>
-              <p className="text-xs font-medium text-[#4c1d95] tracking-wide">
+              <p className="text-xs font-medium text-[#c4bfe8] tracking-wide">
                 Daftar Terapi Pria & Wanita
               </p>
-              <h2 className="mt-1 font-display font-semibold text-2xl md:text-3xl text-[#1c0d36] leading-tight">
+              <h2 className="mt-1 font-display font-semibold text-2xl md:text-3xl text-white leading-tight">
                 Layanan Pijat & Terapi
               </h2>
             </div>
@@ -167,7 +167,7 @@ export default function App() {
                 Cari layanan pijat atau terapi
               </label>
               <Search
-                className="w-4 h-4 text-[#5a4678] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"
+                className="w-4 h-4 text-[#c4bfe8] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"
                 aria-hidden="true"
               />
               <input
@@ -176,14 +176,14 @@ export default function App() {
                 placeholder="Cari layanan pijat..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full h-11 pl-10 pr-10 rounded-full bg-white border border-[#d9cceb] text-sm text-[#1c0d36] placeholder:text-[#5a4678]/75 focus:outline-none focus-visible:border-[#4c1d95] focus-visible:ring-2 focus-visible:ring-[#4c1d95]/20 transition-colors"
+                className="w-full h-11 pl-10 pr-10 rounded-full bg-[#221d54] border border-[#433b8f] text-sm text-white placeholder:text-[#b4aede] focus:outline-none focus-visible:border-white focus-visible:ring-2 focus-visible:ring-white/25 transition-colors"
               />
               {searchQuery && (
                 <button
                   type="button"
                   onClick={() => setSearchQuery("")}
                   aria-label="Hapus pencarian"
-                  className="w-7 h-7 rounded-full text-[#5a4678] hover:bg-[#ede7f6] flex items-center justify-center absolute right-2 top-1/2 -translate-y-1/2 cursor-pointer"
+                  className="w-7 h-7 rounded-full text-[#c4bfe8] hover:text-white hover:bg-white/10 flex items-center justify-center absolute right-2 top-1/2 -translate-y-1/2 cursor-pointer"
                 >
                   <X className="w-4 h-4" />
                 </button>
@@ -196,7 +196,7 @@ export default function App() {
             <div
               role="tablist"
               aria-label="Filter kategori layanan"
-              className="inline-flex items-center gap-1 p-1 rounded-2xl bg-[#ede7f6] border border-[#d9cceb]/70 overflow-x-auto max-w-full"
+              className="inline-flex items-center gap-1 p-1 rounded-2xl bg-[#110e2d] border border-[#362f78] overflow-x-auto max-w-full"
             >
               {CATEGORIES.map((category) => {
                 const isActive = activeCategory === category;
@@ -207,16 +207,16 @@ export default function App() {
                     role="tab"
                     aria-selected={isActive}
                     onClick={() => setActiveCategory(category)}
-                    className={`btn-press px-4 h-9 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[#3b1a6e] ${
+                    className={`btn-press px-4 h-9 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-white ${
                       isActive
-                        ? "bg-[#3b1a6e] text-white shadow-sm"
-                        : "text-[#4c1d95] hover:bg-white/60"
+                        ? "bg-[#f5f3ff] text-[#1c164a] shadow-sm"
+                        : "text-[#cbc6ec] hover:bg-white/10 hover:text-white"
                     }`}
                   >
                     {category}{" "}
                     <span
                       className={`text-[11px] font-medium tabular-nums ml-0.5 ${
-                        isActive ? "text-[#ede7f6]" : "text-[#5a4678]"
+                        isActive ? "text-[#3d3478]" : "text-[#a9a2d6]"
                       }`}
                     >
                       ({categoryCounts[category]})
@@ -226,7 +226,7 @@ export default function App() {
               })}
             </div>
 
-            <p className="text-xs text-[#5a4678] tabular-nums">
+            <p className="text-xs text-[#c4bfe8] tabular-nums">
               Menampilkan {filteredServices.length} layanan
               {activeCategory === "Pria"
                 ? " · WA 0818-149-559 (Pria)"
@@ -252,11 +252,11 @@ export default function App() {
                 ))}
               </div>
             ) : (
-              <div className="rounded-3xl bg-white border border-[#d9cceb] py-12 px-6 text-center">
-                <p className="font-display font-semibold text-xl text-[#1c0d36]">
+              <div className="rounded-3xl bg-[#221d54] border border-[#3c3585] py-12 px-6 text-center">
+                <p className="font-display font-semibold text-xl text-white">
                   Layanan tidak ditemukan
                 </p>
-                <p className="text-sm text-[#5a4678] mt-1.5">
+                <p className="text-sm text-[#c8c3eb] mt-1.5">
                   Tidak ada hasil untuk “{searchQuery}” di kategori{" "}
                   {activeCategory}.
                 </p>
@@ -266,7 +266,7 @@ export default function App() {
                     setSearchQuery("");
                     setActiveCategory("Semua");
                   }}
-                  className="btn-press mt-5 h-10 px-5 rounded-full bg-[#3b1a6e] text-white text-sm font-semibold cursor-pointer"
+                  className="btn-press mt-5 h-10 px-5 rounded-full bg-[#f5f3ff] text-[#1c164a] text-sm font-semibold cursor-pointer"
                 >
                   Tampilkan Semua
                 </button>

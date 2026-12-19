@@ -258,9 +258,9 @@ export function ServiceMedia({ service }: ServiceMediaProps) {
 
   if (!imageSrc || failed) {
     return (
-      <div className="w-full h-full bg-gradient-to-br from-[#ede7f6] to-[#dfd3f2] text-[#3b1a6e] flex flex-col items-center justify-center gap-1.5 p-3">
+      <div className="w-full h-full bg-gradient-to-br from-[#272063] to-[#1a1547] text-[#ede7f6] flex flex-col items-center justify-center gap-1.5 p-3">
         {renderFallbackIcon()}
-        <span className="text-[11px] font-medium text-[#4c1d95] text-center leading-tight">
+        <span className="text-[11px] font-medium text-[#d4cff2] text-center leading-tight">
           {service.name}
         </span>
       </div>
@@ -270,7 +270,7 @@ export function ServiceMedia({ service }: ServiceMediaProps) {
   return (
     <div
       className={`relative w-full h-full overflow-hidden ${
-        isOil ? "bg-white" : "bg-[#ede7f6]"
+        isOil ? "bg-[#f8f7ff]" : "bg-[#1a1646]"
       }`}
     >
       <img
@@ -287,7 +287,7 @@ export function ServiceMedia({ service }: ServiceMediaProps) {
       />
       {!isOil && (
         <div
-          className="pointer-events-none absolute inset-x-0 bottom-0 h-8 bg-gradient-to-t from-[#3b1a6e]/10 to-transparent"
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-10 bg-gradient-to-t from-[#221d54]/60 to-transparent"
           aria-hidden="true"
         />
       )}
